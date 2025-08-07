@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dirty Dillion Harper Exposed</title>
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <header>
+        <img src="assets/logo.png" alt="Logo" class="logo">
+        <h1>Dirty Dillion Harper Exposed</h1>
+    </header>
+    <main>
+        <h2>Image Gallery</h2>
+        <div class="gallery" id="gallery">
+            <?php
+            $images = glob('images/*.{jpg,jpeg,png}', GLOB_BRACE);
+            foreach ($images as $image) {
+                echo '<div class="gallery-item">';
+                echo '<img src="' . $image . '" alt="Gallery Image">';
+                echo '</div>';
+            }
+            ?>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2025 Dirty Dillion Harper Exposed. All rights reserved.</p>
+    </footer>
+    <script src="assets/javascript.js"></script>
+</body>
+</html>

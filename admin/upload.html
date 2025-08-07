@@ -1,0 +1,48 @@
+<?php
+session_start();
+if (!isset($_SESSION["logged_in"])) {
+  header("Location: login.php");
+  exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Image</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <h2>Upload Image</h2>
+  <form action="upload.php" method="post" enctype="multipart/form-data">
+    <input type="file" name="image" accept="image/*" required>
+    <select name="folder">
+      <option value="">Root</option>
+      <?php foreach (scandir("../images") as $folder) {
+        if ($folder === '.' || $folder === '..') continue;
+        if (is_dir("../images/$folder")) echo "<option value='$folder'>$folder</option>";
+      } ?>
+    </select>
+    <input type="submit" value="Upload">
+  </form>
+  <h3>Or drag & drop images below</h3>
+  <div id="dropzone">Drop files here</div>
+  <script>
+    const dropzone = document.getElementById("dropzone");
+    dropzone.addEventListener("dragover", e => e.preventDefault());
+    dropzone.addEventListener("drop", e => {
+      e.preventDefault();
+      const formData = new FormData();
+      const folder = document.querySelector("select[name='folder']").value;
+      formData.append("folder", folder);
+      for (const file of e.dataTransfer.files) {
+        formData.append("images[]", file);
+      }
+      fetch("upload.php", { method: "POST", body: formData })
+        .then(() => alert("Upload complete! Refresh to see changes."));
+    });
+  </script>
+
+</body>
+</html>

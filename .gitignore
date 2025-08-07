@@ -1,0 +1,8 @@
+*.zip
+*.log
+__pycache__/
+*.sqlite3
+*.db-journal
+*.pyc
+.DS_Store
+*.tmp
